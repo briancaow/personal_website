@@ -6,7 +6,7 @@ const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: "Brian Cao",
-  description: `Brian's corner of the internet!`,
+  description: "Software engineer at Amazon, building in AI safety. Working on evals, deception detection, and multi-agent collusion monitoring.",
 };
 
 export default function RootLayout({

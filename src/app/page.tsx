@@ -4,9 +4,7 @@ import Section from "./components/section";
 import GitHubCalendar, { Props } from "react-github-calendar";
 import AmethystCarousel from "./components/amethyst_carousel";
 import QuikSwitchCarousel from "./components/quik_switch_carousel";
-import HackathonCarousel from "./components/hackathon_carousel";
 import "bootstrap/dist/css/bootstrap.min.css";
-import LavinCarousel from "./components/lavin_carousel";
 import { useRef } from "react";
 import Link from "next/link";
 
@@ -28,23 +26,12 @@ export default function Home() {
     });
   };
 
-  const getAge = () => {
-    const now = new Date();
-    const bday = new Date(2002, 10, 22);
-    var diff = (now.getTime() - bday.getTime()) / 1000;
-    diff /= 60 * 60 * 24;
-    return Math.floor(diff / 365.25);
-  };
-
-  const handleScroll = (ref: any) => {
+  const handleScroll = (ref: React.RefObject<HTMLDivElement | null>) => {
     ref.current?.scrollIntoView({ behavior: "smooth" });
   };
 
-  const amethystRef = useRef(null);
-  const quikSwitchRef = useRef(null);
-  const surfRef = useRef(null);
-  const nextRef = useRef(null);
-  const lavinRef = useRef(null);
+  const amethystRef = useRef<HTMLDivElement>(null);
+  const quikSwitchRef = useRef<HTMLDivElement>(null);
 
   return (
     <main className="flex flex-col py-10 min-h-screen items-center justify-start">
@@ -61,12 +48,26 @@ export default function Home() {
           <h2>Brian Cao</h2>
           <div className="text-center">
             <p>
-              Passionate about making indie projects and building cool things.
-              Current Junior studying computer science at the University of
-              Washington.
+              Software engineer at Amazon, building in AI safety.
+            </p>
+            <p className="mt-2 opacity-75 text-base lg:text-lg">
+              Working on evals, deception detection, and multi-agent collusion monitoring.
             </p>
           </div>
-          <div className="flex flex-row items-center">
+          <div className="flex flex-row items-center space-x-1">
+            <a
+              target="_blank"
+              href="https://github.com/briancaow"
+              rel="noopener noreferrer"
+            >
+              <Image
+                src="/github.png"
+                alt="GitHub Logo"
+                width={40}
+                height={40}
+                className="hover:opacity-75"
+              />
+            </a>
             <a
               target="_blank"
               href="https://www.linkedin.com/in/bcao/"
@@ -81,45 +82,48 @@ export default function Home() {
               />
             </a>
             <a
-              target="_blank"
-              href="https://twitter.com/BrianCaoo"
-              rel="noopener noreferrer"
+              href="mailto:briancao02@gmail.com"
+              className="flex items-center justify-center w-10 h-10 hover:opacity-75"
             >
-              <Image
-                src="/x.png"
-                alt="X Logo"
-                width={50}
-                height={50}
-                className="hover:opacity-75"
-              />
-            </a>
-
-            <a
-              target="_blank"
-              href="https://github.com/briancaow"
-              rel="noopener noreferrer"
-            >
-              <Image
-                src="/github.png"
-                alt="GitHub Logo"
-                width={40}
-                height={40}
-                className="hover:opacity-75"
-              />
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                className="w-7 h-7"
+              >
+                <path d="M1.5 8.67v8.58a3 3 0 003 3h15a3 3 0 003-3V8.67l-8.928 5.493a3 3 0 01-3.144 0L1.5 8.67z" />
+                <path d="M22.5 6.908V6.75a3 3 0 00-3-3h-15a3 3 0 00-3 3v.158l9.714 5.978a1.5 1.5 0 001.572 0L22.5 6.908z" />
+              </svg>
             </a>
           </div>
         </div>
       </div>
 
       <div className="flex flex-row flex-wrap justify-center items-start">
-        <Section title="About Me">
+        <Section title="About">
           <p>
-            👴 {getAge()} years old <br />
+            🎓 CS, University of Washington &apos;25 <br />
+            💻 Software Engineer at Amazon <br />
+            📚 BlueDot Impact AGI Strategy <br />
             🇻🇳 Vietnamese <br />
-            🎓 University of Washington <br />
-            💻 Computer Science <br />
-            🏂 Snowboarding {">"} Skiing <br />
           </p>
+        </Section>
+
+        <Section title="Writing">
+          <div>
+            <p>
+              <Link href="/writing/learning-ai-safety-botc-monitor" className="underline">
+                Learning AI safety by building a Blood on the Clocktower monitor
+              </Link>
+              <br />
+              <span className="text-base opacity-60">December 16, 2026</span>
+            </p>
+            <p className="mt-3">
+              <Link href="/writing" className="text-base underline opacity-75">
+                All posts &rarr;
+              </Link>
+            </p>
+          </div>
         </Section>
 
         <Section title="GitHub">
@@ -136,6 +140,7 @@ export default function Home() {
             />
           </div>
         </Section>
+
         <Section title="Projects">
           <div>
             <p>
@@ -160,42 +165,20 @@ export default function Home() {
             </p>
           </div>
         </Section>
+
         <Section title="Activities">
           <div>
-            <p>
-              <button
-                className="underline"
-                onClick={() => {
-                  handleScroll(surfRef);
-                }}
-              >
-                Surf AI 2.0 Hackathon Win
-              </button>
-              <br />
-              <button
-                className="underline"
-                onClick={() => {
-                  handleScroll(nextRef);
-                }}
-              >
-                DubHacks NEXT
-              </button>
-              <br />
-              <button
-                className="underline"
-                onClick={() => {
-                  handleScroll(lavinRef);
-                }}
-              >
-                Lavin Entrepreneurship Program
-              </button>
+            <p className="text-base lg:text-lg">
+              8 hackathon prizes including 1st place at Surf AI 2.0, DubHacks NEXT batch 2 EiR, and Lavin Entrepreneurship Program member.
             </p>
           </div>
         </Section>
       </div>
+
       <div className="flex flex-col items-center mx-5 space-y-6 lg:px-10">
         <div
           ref={amethystRef}
+          id="amethyst"
           className="flex flex-col lg:flex-row lg:justify-center w-full items-center flex-wrap space-y-10"
         >
           <div className="flex flex-col lg:px-6 items-center space-y-3 mb-3 lg:w-2/6 md:w-full lg:items-start">
@@ -255,116 +238,9 @@ export default function Home() {
           <QuikSwitchCarousel />
         </div>
 
-        <h2 ref={surfRef}>Surf AI 2.0 Hackathon Win</h2>
-        <HackathonCarousel />
-        <div className="flex flex-col items-center lg:w-[900px] md:w-[700px]">
-          <p className="italic">April, 2023</p>
-          <p>
-            Participated and won first place in an AI hackathon with my friend{" "}
-            <a href="https://www.linkedin.com/in/parsas/">Parsa</a> and over 200
-            tech enthusiasts in Seattle. Developed an application we called
-            Amethyst that could break any topic down into subtopics recursively,
-            quiz users on that topic, and explain that topic in different
-            learning styles. <br />
-            <br />
-            Our first place prize included: <br />
-          </p>
-          <ol className="list-decimal">
-            <li>
-              A formal interview with AI2 incubator partners to explore a
-              potential investment of up to $500,000
-            </li>
-            <li>90 minute pitch coaching session with Pitch4Impact</li>
-            <li>
-              SWOT debriefing with Mossy Ventures and free entry into the most
-              relevant Mossy Ventures angel conference program
-            </li>
-            <li>
-              1 hour consultation every other week for 90 days and a 1 page
-              website from The Briarwood Group
-            </li>
-            <li>A 90-day hot desk package at SURF Incubator</li>
-            <li>A $200 gift card to Ciudad Grill restaurant from Ascend VC</li>
-            <li>
-              A pitch recording for Y-combinator submission from Passion Fruit
-            </li>
-            <li>$2,500 in OpenAI credits from OpenAI</li>
-          </ol>
-        </div>
-        <h2 ref={nextRef}>DubHacks NEXT</h2>
-        <Image
-          className="rounded-lg overflow-hidden"
-          src="/next_1.jpg"
-          alt="next Pic 1"
-          width={900}
-          height={900}
-        />
-        <div className="flex flex-col items-center lg:w-[900px] md:w-[700px]">
-          <p className="italic">April, 2023</p>
-          <p>
-            Participated as an EiR (Entrepreneur in Residence) in{" "}
-            <a href="https://next.dubhacks.co/">Dubhacks NEXT</a>&apos;s batch 2
-            &mdash; a 16-week incubator for founders and
-            Entrepreneurs-in-Residence (EiR), that works with prominent
-            organizations in the area to put on workshops, speakers, networking
-            events, and more to connect members with the resources, knowledge,
-            and people they need to take their project to the next level.
-            <br />
-            <br />
-            Developed a MacOS application called QuikSwitch that helps mac users
-            efficently organize and switch multiple application windows. <br />
-            <br />
-            Previously ranked in the top 50 paid productivity apps in the mac
-            app store and was featured in{" "}
-            <a href="https://www.geekwire.com/2023/univ-of-washington-students-show-off-their-startup-ideas-at-dubhacks-next-demo-day/">
-              GeekWire
-            </a>
-            .
-          </p>
-        </div>
-        <h2 ref={lavinRef}>Lavin Entrepreneurship Program</h2>
-        <LavinCarousel />
-        <div className="flex flex-col items-center lg:w-[900px] md:w-[700px]">
-          <p className="italic">May, 2023</p>
-          <p>
-            Member of the{" "}
-            <a href="https://foster.uw.edu/centers/buerk-ctr-entrepreneurship/undergraduate-entrepreneurship/lavin-entrepreneurship-program/">
-              Lavin Entrepreneurship Program
-            </a>{" "}
-            &mdash; a highly-competitive program for undergraduate entrepreneurs
-            from all majors and disciplines across the UW campus.
-          </p>
-        </div>
-        <h2>Let&apos;s Connect!</h2>
+        <h2>Let&apos;s Connect</h2>
         <p>Email: briancao02@gmail.com</p>
-        <div className="flex flex-row items-center">
-          <a
-            target="_blank"
-            href="https://www.linkedin.com/in/bcao/"
-            rel="noopener noreferrer"
-          >
-            <Image
-              src="/LinkedIn.png"
-              alt="linkedIn Logo"
-              width={40}
-              height={40}
-              className="hover:opacity-75"
-            />
-          </a>
-          <a
-            target="_blank"
-            href="https://twitter.com/BrianCaoo"
-            rel="noopener noreferrer"
-          >
-            <Image
-              src="/x.png"
-              alt="X Logo"
-              width={50}
-              height={50}
-              className="hover:opacity-75"
-            />
-          </a>
-
+        <div className="flex flex-row items-center space-x-1">
           <a
             target="_blank"
             href="https://github.com/briancaow"
@@ -373,6 +249,19 @@ export default function Home() {
             <Image
               src="/github.png"
               alt="GitHub Logo"
+              width={40}
+              height={40}
+              className="hover:opacity-75"
+            />
+          </a>
+          <a
+            target="_blank"
+            href="https://www.linkedin.com/in/bcao/"
+            rel="noopener noreferrer"
+          >
+            <Image
+              src="/LinkedIn.png"
+              alt="linkedIn Logo"
               width={40}
               height={40}
               className="hover:opacity-75"

@@ -1,0 +1,47 @@
+.post-content {
+  @apply text-lg lg:text-xl leading-relaxed;
+}
+
+.post-content p {
+  @apply mb-6;
+}
+
+.post-content h2 {
+  @apply text-2xl font-semibold mt-10 mb-4;
+}
+
+.post-content h3 {
+  @apply text-xl font-medium mt-8 mb-3;
+}
+
+.post-content ul {
+  @apply list-disc pl-6 mb-6 space-y-2;
+}
+
+.post-content ol {
+  @apply list-decimal pl-6 mb-6 space-y-2;
+}
+
+.post-content li {
+  @apply text-lg lg:text-xl;
+}
+
+.post-content a {
+  @apply underline hover:opacity-75;
+}
+
+.post-content blockquote {
+  @apply border-l-4 border-gray-300 pl-4 italic my-6 opacity-80;
+}
+
+.post-content code {
+  @apply bg-gray-100 px-1.5 py-0.5 rounded text-base;
+}
+
+.post-content pre {
+  @apply bg-gray-100 p-4 rounded-lg overflow-x-auto mb-6;
+}
+
+.post-content pre code {
+  @apply bg-transparent p-0;
+}
