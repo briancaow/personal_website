@@ -18,7 +18,7 @@ I figure it's better to be upfront about my baseline:
 
 - I took intro ML and NLP at UW and learned how transformers work in 2024. I remember the general ideas, though I'm rusty on the details and not sure how much frontier architectures have drifted since then.
 - I know conceptually what an eval is, just not how one is actually built or run.
-- I'm comfortable shipping normal software (in college I built [Amethyst](#amethyst) and a Mac app called QuikSwitch). The engineering part I'm fine with; it's the ML and research side I'm learning.
+- I'm comfortable shipping normal software (in college I built [Amethyst](/projects/amethyst) and a Mac app called [QuikSwitch](/projects/quikswitch)). The engineering part I'm fine with; it's the ML and research side I'm learning.
 
 ## Why Blood on the Clocktower
 

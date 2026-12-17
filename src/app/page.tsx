@@ -2,10 +2,7 @@
 import Image from "next/image";
 import Section from "./components/section";
 import GitHubCalendar, { Props } from "react-github-calendar";
-import AmethystCarousel from "./components/amethyst_carousel";
-import QuikSwitchCarousel from "./components/quik_switch_carousel";
 import "bootstrap/dist/css/bootstrap.min.css";
-import { useRef } from "react";
 import Link from "next/link";
 
 export default function Home() {
@@ -25,13 +22,6 @@ export default function Home() {
       );
     });
   };
-
-  const handleScroll = (ref: React.RefObject<HTMLDivElement | null>) => {
-    ref.current?.scrollIntoView({ behavior: "smooth" });
-  };
-
-  const amethystRef = useRef<HTMLDivElement>(null);
-  const quikSwitchRef = useRef<HTMLDivElement>(null);
 
   return (
     <main className="flex flex-col py-10 min-h-screen items-center justify-start">
@@ -141,31 +131,6 @@ export default function Home() {
           </div>
         </Section>
 
-        <Section title="Projects">
-          <div>
-            <p>
-              <button
-                className="underline"
-                onClick={() => {
-                  handleScroll(amethystRef);
-                }}
-              >
-                Amethyst
-              </button>{" "}
-              <br />
-              <button
-                className="underline"
-                onClick={() => {
-                  handleScroll(quikSwitchRef);
-                }}
-              >
-                QuikSwitch
-              </button>
-              <br />
-            </p>
-          </div>
-        </Section>
-
         <Section title="Activities">
           <div>
             <p className="text-base lg:text-lg">
@@ -175,69 +140,7 @@ export default function Home() {
         </Section>
       </div>
 
-      <div className="flex flex-col items-center mx-5 space-y-6 lg:px-10">
-        <div
-          ref={amethystRef}
-          id="amethyst"
-          className="flex flex-col lg:flex-row lg:justify-center w-full items-center flex-wrap space-y-10"
-        >
-          <div className="flex flex-col lg:px-6 items-center space-y-3 mb-3 lg:w-2/6 md:w-full lg:items-start">
-            <p className="opacity-75 italic">
-              First Place Surf AI 2.0 Hackathon Winner
-            </p>
-            <div className="flex flex-row space-x-3 items-center">
-              <Image
-                src="/AmethystLogo.png"
-                alt="Amethyst Logo"
-                width={30}
-                height={30}
-              />
-              <h2>Amethyst</h2>
-            </div>
-            <h3 className="opacity-75 italic">
-              What if learning happened where we consumed information?
-            </h3>
-            <p>
-              With Amethyst, anyone from students to knowledge-workers will be
-              able to discover, understand, and retain relevant information
-              without leaving their browser.
-            </p>
-            <Link href={"/amethyst_privacy_policy"}>Privacy Policy Page</Link>
-          </div>
-          <AmethystCarousel />
-        </div>
-        <div
-          ref={quikSwitchRef}
-          className="flex flex-col lg:flex-row-reverse lg:justify-center w-full items-center flex-wrap"
-        >
-          <div className="flex flex-col lg:px-6 items-center space-y-3 mb-3 lg:w-2/6 md:w-full lg:items-start">
-            <p className="opacity-75 italic">
-              Prev. Top 50 Paid Productivity App | Featured on{" "}
-              <a href="https://www.geekwire.com/2023/univ-of-washington-students-show-off-their-startup-ideas-at-dubhacks-next-demo-day/">
-                GeekWire
-              </a>
-            </p>
-            <div className="flex flex-row space-x-3 items-center">
-              <Image
-                src="/QS_256.png"
-                alt="QuikSwitch Logo"
-                width={60}
-                height={60}
-              />
-              <h2>QuikSwitch</h2>
-            </div>
-            <h3 className="opacity-75 italic">
-              What if we could switch between multiple apps at once?
-            </h3>
-            <p>
-              Tired of manually switching between and organizing multiple apps
-              at once? With QuikSwitch, anyone who values efficiency and
-              productivity can streamline their workflow like never before.
-            </p>
-          </div>
-          <QuikSwitchCarousel />
-        </div>
-
+      <div className="flex flex-col items-center mx-5 mt-8 space-y-4">
         <h2>Let&apos;s Connect</h2>
         <p>Email: briancao02@gmail.com</p>
         <div className="flex flex-row items-center space-x-1">
@@ -268,6 +171,11 @@ export default function Home() {
             />
           </a>
         </div>
+        <p className="mt-4 text-base opacity-60">
+          <Link href="/projects" className="underline">
+            Past projects &rarr;
+          </Link>
+        </p>
       </div>
     </main>
   );
