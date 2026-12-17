@@ -7,7 +7,7 @@ const inter = Inter({ subsets: ["latin"] });
 const serif = Source_Serif_4({ subsets: ["latin"], variable: "--font-serif" });
 
 const description =
-  "Software engineer at Amazon, building in AI safety. Working on evals, deception detection, and multi-agent collusion monitoring.";
+  "Software engineer at Amazon, building in AI safety. Learning the technical side of AI safety, starting with evals and deception detection.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://briancao.me"),

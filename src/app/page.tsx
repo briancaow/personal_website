@@ -25,8 +25,8 @@ export default function Home() {
           <div className="space-y-2">
             <p>Software engineer at Amazon, building in AI safety.</p>
             <p className="opacity-70 text-base lg:text-lg">
-              Working on evals, deception detection, and multi-agent collusion
-              monitoring.
+              Learning the technical side of AI safety, starting with evals and
+              deception detection.
             </p>
           </div>
           <SocialLinks />
