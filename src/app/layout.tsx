@@ -1,9 +1,10 @@
 import "./globals.css";
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Inter, Source_Serif_4 } from "next/font/google";
 import Nav from "./components/nav";
 
 const inter = Inter({ subsets: ["latin"] });
+const serif = Source_Serif_4({ subsets: ["latin"], variable: "--font-serif" });
 
 const description =
   "Software engineer at Amazon, building in AI safety. Working on evals, deception detection, and multi-agent collusion monitoring.";
@@ -33,7 +34,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className={inter.className}>
+      <body className={`${inter.className} ${serif.variable}`}>
         <Nav />
         {children}
       </body>

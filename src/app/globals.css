@@ -48,14 +48,17 @@ body {
 @layer base {
   h1 {
     @apply text-lg;
+    @apply font-serif;
   }
   h2 {
     @apply text-3xl;
     @apply font-semibold;
+    @apply font-serif;
   }
   h3 {
     @apply text-xl;
     @apply font-medium;
+    @apply font-serif;
   }
   p {
     @apply m-0;

@@ -19,7 +19,7 @@ export default function ProjectsPage() {
               href={`/projects/${project.slug}`}
               className="group block no-underline rounded-xl border border-line p-5 transition-colors hover:bg-surface"
             >
-              <div className="flex flex-row items-center justify-between mb-3">
+              <div className="flex flex-row flex-wrap items-center justify-between gap-x-3 gap-y-2 mb-3">
                 <div className="flex flex-row space-x-3 items-center">
                   <Image
                     src={project.logo}
@@ -31,7 +31,7 @@ export default function ProjectsPage() {
                     {project.name}
                   </h2>
                 </div>
-                <span className="text-xs uppercase tracking-widest opacity-60 border border-line rounded-full px-3 py-1">
+                <span className="whitespace-nowrap text-xs uppercase tracking-widest opacity-60 border border-line rounded-full px-3 py-1">
                   {project.tag}
                 </span>
               </div>

@@ -1,9 +1,9 @@
 .post-content {
-  @apply text-lg lg:text-xl leading-relaxed;
+  @apply font-serif text-xl lg:text-[1.35rem] leading-relaxed;
 }
 
 .post-content p {
-  @apply mb-6;
+  @apply mb-6 text-xl lg:text-[1.35rem];
 }
 
 .post-content h2 {
@@ -23,7 +23,7 @@
 }
 
 .post-content li {
-  @apply text-lg lg:text-xl;
+  @apply text-xl lg:text-[1.35rem];
 }
 
 .post-content blockquote {
