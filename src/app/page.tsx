@@ -72,7 +72,7 @@ export default function Home() {
           <Section title="Activities">
             <p className="text-base lg:text-lg">
               1st place at Surf AI 2.0, DubHacks NEXT batch 2 EiR, and Lavin
-              Entrepreneurship Program member.
+              Entrepreneurship Program alumni.
             </p>
           </Section>
         </div>
