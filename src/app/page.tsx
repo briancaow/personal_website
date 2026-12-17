@@ -71,8 +71,8 @@ export default function Home() {
           </Section>
           <Section title="Activities">
             <p className="text-base lg:text-lg">
-              8 hackathon prizes including 1st place at Surf AI 2.0, DubHacks
-              NEXT batch 2 EiR, and Lavin Entrepreneurship Program member.
+              1st place at Surf AI 2.0, DubHacks NEXT batch 2 EiR, and Lavin
+              Entrepreneurship Program member.
             </p>
           </Section>
         </div>
