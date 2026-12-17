@@ -64,9 +64,9 @@ export default function Home() {
           <Section title="About">
             <p className="text-base lg:text-lg">
               I graduated from the University of Washington in 2025 with a CS
-              degree and work as a software engineer at Amazon. I took BlueDot
-              Impact&apos;s AGI Strategy course and I&apos;m learning the
-              technical side of AI safety by building and writing in public.
+              degree and work as a software engineer at Amazon. I&apos;m
+              learning the technical side of AI safety by building and writing
+              in public.
             </p>
           </Section>
           <Section title="Activities">
