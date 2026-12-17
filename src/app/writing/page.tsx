@@ -1,39 +1,41 @@
 import Link from "next/link";
 import { getSortedPostsData } from "@/lib/posts";
+import { formatDate } from "@/lib/format";
 
-function formatDate(dateString: string): string {
-  const date = new Date(dateString);
-  return date.toLocaleDateString("en-US", {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-  });
-}
+export const metadata = {
+  title: "Writing | Brian Cao",
+  description: "Writing on AI safety, evals, and learning in public.",
+};
 
 export default function WritingPage() {
   const posts = getSortedPostsData();
 
   return (
-    <main className="flex flex-col py-10 min-h-screen items-center justify-start">
+    <main className="flex flex-col py-12 min-h-screen items-center justify-start">
       <div className="w-[310px] md:w-[600px] lg:w-[700px]">
-        <div className="mb-6">
-          <Link href="/" className="text-lg hover:underline opacity-75">
-            &larr; Back
-          </Link>
-        </div>
-        <h2 className="mb-8">Writing</h2>
-        <div className="space-y-6">
+        <h1 className="text-4xl font-semibold mb-8">Writing</h1>
+        <ul className="divide-y divide-line border-y border-line">
           {posts.map((post) => (
-            <article key={post.slug} className="border-b border-gray-200 pb-6">
-              <Link href={`/writing/${post.slug}`} className="group">
-                <h3 className="text-xl font-medium group-hover:underline mb-2">
+            <li key={post.slug}>
+              <Link
+                href={`/writing/${post.slug}`}
+                className="group block py-5 no-underline"
+              >
+                <h2 className="text-2xl font-semibold group-hover:underline underline-offset-4">
                   {post.title}
-                </h3>
-                <p className="text-base opacity-60">{formatDate(post.date)}</p>
+                </h2>
+                <p className="text-sm lg:text-base opacity-60 mt-1">
+                  {formatDate(post.date)}
+                </p>
+                {post.summary && (
+                  <p className="text-base lg:text-lg opacity-80 mt-2">
+                    {post.summary}
+                  </p>
+                )}
               </Link>
-            </article>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </main>
   );

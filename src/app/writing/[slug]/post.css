@@ -26,20 +26,16 @@
   @apply text-lg lg:text-xl;
 }
 
-.post-content a {
-  @apply underline hover:opacity-75;
-}
-
 .post-content blockquote {
-  @apply border-l-4 border-gray-300 pl-4 italic my-6 opacity-80;
+  @apply border-l-4 border-line pl-4 italic my-6 opacity-80;
 }
 
 .post-content code {
-  @apply bg-gray-100 px-1.5 py-0.5 rounded text-base;
+  @apply bg-surface px-1.5 py-0.5 rounded text-base;
 }
 
 .post-content pre {
-  @apply bg-gray-100 p-4 rounded-lg overflow-x-auto mb-6;
+  @apply bg-surface p-4 rounded-lg overflow-x-auto mb-6;
 }
 
 .post-content pre code {

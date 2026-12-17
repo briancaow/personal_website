@@ -1,64 +1,71 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import { getPostData, getAllPostSlugs } from "@/lib/posts";
+import { formatDate } from "@/lib/format";
 import { notFound } from "next/navigation";
 import "./post.css";
 
 interface PostPageProps {
-  params: Promise<{
+  params: {
     slug: string;
-  }>;
-}
-
-function formatDate(dateString: string): string {
-  const date = new Date(dateString);
-  return date.toLocaleDateString("en-US", {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-  });
+  };
 }
 
 export async function generateStaticParams() {
-  const slugs = getAllPostSlugs();
-  return slugs.map((slug) => ({ slug }));
+  return getAllPostSlugs().map((slug) => ({ slug }));
 }
 
-export async function generateMetadata(props: PostPageProps) {
-  const params = await props.params;
-  try {
-    const post = await getPostData(params.slug);
-    return {
-      title: `${post.title} | Brian Cao`,
-      description: `${post.title} - Brian Cao's writing on AI safety and software engineering`,
-    };
-  } catch {
-    return {
-      title: "Post Not Found | Brian Cao",
-    };
+export async function generateMetadata({
+  params,
+}: PostPageProps): Promise<Metadata> {
+  if (!getAllPostSlugs().includes(params.slug)) {
+    return { title: "Post Not Found | Brian Cao" };
   }
+  const post = await getPostData(params.slug);
+  const description =
+    post.summary ??
+    `${post.title} - Brian Cao's writing on AI safety and software engineering`;
+  return {
+    title: `${post.title} | Brian Cao`,
+    description,
+    openGraph: {
+      title: post.title,
+      description,
+      type: "article",
+      publishedTime: post.date,
+      authors: ["Brian Cao"],
+      url: `/writing/${post.slug}`,
+    },
+    twitter: {
+      card: "summary",
+      title: post.title,
+      description,
+    },
+  };
 }
 
-export default async function PostPage(props: PostPageProps) {
-  const params = await props.params;
-  const slugs = getAllPostSlugs();
-
-  if (!slugs.includes(params.slug)) {
+export default async function PostPage({ params }: PostPageProps) {
+  if (!getAllPostSlugs().includes(params.slug)) {
     notFound();
   }
 
   const post = await getPostData(params.slug);
 
   return (
-    <main className="flex flex-col py-10 min-h-screen items-center justify-start">
+    <main className="flex flex-col py-12 min-h-screen items-center justify-start">
       <article className="w-[310px] md:w-[600px] lg:w-[700px]">
-        <div className="mb-6">
-          <Link href="/writing" className="text-lg hover:underline opacity-75">
+        <div className="mb-8 text-base">
+          <Link href="/writing" className="no-underline opacity-70 hover:opacity-100">
             &larr; Writing
           </Link>
         </div>
         <header className="mb-8">
-          <h2 className="mb-3">{post.title}</h2>
-          <p className="text-base opacity-60">{formatDate(post.date)}</p>
+          <h1 className="text-3xl md:text-4xl font-semibold leading-tight mb-3">
+            {post.title}
+          </h1>
+          <p className="text-sm lg:text-base opacity-60">
+            {formatDate(post.date)}
+          </p>
         </header>
         <div
           className="post-content"

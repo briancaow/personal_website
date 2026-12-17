@@ -2,6 +2,7 @@
 title: "Learning AI safety by building a Blood on the Clocktower monitor"
 date: "2026-12-16"
 slug: "learning-ai-safety-botc-monitor"
+summary: "The first post in a series on learning the technical side of AI safety by building a collusion monitor for LLMs playing Blood on the Clocktower."
 ---
 
 I'm a software engineer at Amazon, about a year out of UW, and I'm trying to get into AI safety. This is the first post in a series documenting how I'm learning the technical side from scratch by building a project: a collusion monitor for LLMs playing Blood on the Clocktower.

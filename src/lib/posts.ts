@@ -10,6 +10,7 @@ export interface PostData {
   slug: string;
   title: string;
   date: string;
+  summary?: string;
   contentHtml?: string;
 }
 
@@ -27,6 +28,7 @@ export function getSortedPostsData(): PostData[] {
         slug,
         title: matterResult.data.title as string,
         date: matterResult.data.date as string,
+        summary: matterResult.data.summary as string | undefined,
       };
     });
 
@@ -60,6 +62,7 @@ export async function getPostData(slug: string): Promise<PostData> {
     slug,
     title: matterResult.data.title as string,
     date: matterResult.data.date as string,
+    summary: matterResult.data.summary as string | undefined,
     contentHtml,
   };
 }
