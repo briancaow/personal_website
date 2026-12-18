@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import Section from "./components/section";
 import SocialLinks from "./components/social_links";
@@ -12,15 +11,6 @@ export default function Home() {
     <main className="flex flex-col items-center min-h-screen py-12">
       <div className="w-[310px] md:w-[600px] lg:w-[700px] space-y-14">
         <div className="flex flex-col items-center text-center space-y-4">
-          <div className="rounded-full overflow-hidden">
-            <Image
-              src="/BrianCao.jpg"
-              alt="Picture of Brian Cao"
-              width={100}
-              height={100}
-              priority
-            />
-          </div>
           <h1 className="text-4xl font-semibold">Brian Cao</h1>
           <div className="space-y-2">
             <p>Software engineer at Amazon, building in AI safety.</p>
